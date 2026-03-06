@@ -1,0 +1,804 @@
+/* ── Clinician Dashboard — Professional Medical Theme ── */
+
+/* Particle canvas */
+.clinician-particles {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Clean white + green medical background */
+.clinician-page-custom-bg {
+    position: relative;
+    z-index: 1;
+}
+
+.clinician-page-custom-bg::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(ellipse at 20% 0%, rgba(16, 185, 129, 0.08) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 100%, rgba(5, 150, 105, 0.06) 0%, transparent 50%),
+        linear-gradient(170deg, #f0fdf4 0%, #ffffff 30%, #f8fafc 60%, #ecfdf5 100%) !important;
+    z-index: -2;
+    pointer-events: none;
+}
+
+/* ── Welcome Banner ── */
+.clin-welcome-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(240, 253, 244, 0.9));
+    border: 1px solid rgba(16, 185, 129, 0.12);
+    border-radius: 16px;
+    padding: 2rem 2.5rem;
+    margin-bottom: 1.75rem;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+    animation: fadeSlideUp 0.5s ease-out;
+}
+
+.clin-greeting {
+    font-size: 0.9rem;
+    color: #6b7280;
+    margin: 0 0 0.25rem;
+    font-weight: 400;
+}
+
+.clin-doctor-name {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #064e3b;
+    margin: 0 0 0.4rem;
+    line-height: 1.2;
+}
+
+.clin-welcome-sub {
+    font-size: 0.88rem;
+    color: #9ca3af;
+    margin: 0;
+}
+
+.clin-pulse-ring {
+    width: 100px;
+    height: 100px;
+    flex-shrink: 0;
+}
+
+.clin-ring-pulse {
+    animation: ringPulse 2.5s ease-in-out infinite;
+    transform-origin: center;
+}
+
+@keyframes ringPulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 0.3;
+    }
+
+    50% {
+        transform: scale(1.15);
+        opacity: 0.08;
+    }
+}
+
+/* ── Stat Cards ── */
+.clin-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin-bottom: 1.75rem;
+}
+
+.clin-stat-card {
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    border-radius: 14px;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    transition: all 0.3s ease;
+    animation: fadeSlideUp 0.4s ease-out backwards;
+    position: relative;
+    overflow: hidden;
+}
+
+.clin-stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+    border-color: var(--card-accent, #10b981);
+}
+
+.clin-stat-card:hover .clin-stat-icon {
+    transform: scale(1.1);
+}
+
+.clin-stat-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s;
+}
+
+.clin-stat-body {
+    display: flex;
+    flex-direction: column;
+}
+
+.clin-stat-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #9ca3af;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.clin-stat-number {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: #111827;
+    line-height: 1.2;
+}
+
+.clin-stat-trend {
+    font-size: 0.72rem;
+    color: #6b7280;
+    margin-top: 0.1rem;
+}
+
+.clin-stat-bar {
+    height: 3px;
+    background: rgba(0, 0, 0, 0.04);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.clin-stat-bar-fill {
+    height: 100%;
+    border-radius: 2px;
+    animation: barSlide 0.8s ease-out backwards;
+}
+
+@keyframes barSlide {
+    from {
+        width: 0 !important;
+    }
+}
+
+/* ── Section Headers ── */
+.clin-section {
+    margin-bottom: 1.75rem;
+}
+
+.clin-section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.clin-section-header h2 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #111827;
+    margin: 0;
+}
+
+.clin-section-sub {
+    font-size: 0.8rem;
+    color: #9ca3af;
+}
+
+/* ── Action Cards ── */
+.clin-actions-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.clin-action-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    border-radius: 14px;
+    padding: 1.25rem 1.5rem;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    position: relative;
+    animation: fadeSlideUp 0.4s ease-out backwards;
+}
+
+.clin-action-card:hover {
+    transform: translateX(4px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+    border-color: rgba(16, 185, 129, 0.25);
+}
+
+.clin-action-card:hover .clin-action-arrow {
+    transform: translateX(4px);
+    opacity: 1;
+}
+
+.clin-action-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.clin-action-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.clin-action-body h3 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #111827 !important;
+    margin: 0 0 0.2rem;
+}
+
+.clin-action-body p {
+    font-size: 0.8rem;
+    color: #6b7280;
+    margin: 0;
+    line-height: 1.4;
+}
+
+.clin-action-arrow {
+    flex-shrink: 0;
+    opacity: 0.4;
+    transition: all 0.3s;
+}
+
+.clin-action-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    min-width: 22px;
+    height: 22px;
+    border-radius: 11px;
+    background: #ef4444;
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 6px;
+    animation: badgePulse 2s ease-in-out infinite;
+}
+
+@keyframes badgePulse {
+
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.3);
+    }
+
+    50% {
+        box-shadow: 0 0 0 6px rgba(239, 68, 68, 0);
+    }
+}
+
+/* ── Overview Grid ── */
+.clin-overview-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.clin-overview-card {
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    border-radius: 14px;
+    padding: 1.25rem;
+    animation: fadeSlideUp 0.5s ease-out backwards;
+}
+
+.clin-overview-card h4 {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #111827;
+    margin: 0 0 0.75rem;
+}
+
+.clin-pipeline {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.clin-pipeline-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.clin-pipeline-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.clin-pipeline-label {
+    font-size: 0.8rem;
+    color: #6b7280;
+    flex: 1;
+}
+
+.clin-pipeline-count {
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+.clin-mini-chart {
+    width: 100%;
+    height: 40px;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* ── Animation ── */
+@keyframes fadeSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+    .clin-stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .clin-overview-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .clin-welcome-banner {
+        flex-direction: column;
+        text-align: center;
+        gap: 1rem;
+        padding: 1.5rem;
+    }
+}
+
+@media (max-width: 520px) {
+    .clin-stats-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ── Preserve legacy styles used on other clinician pages ── */
+
+/* Quick Action Cards (used on other pages) */
+.quick-actions-scroll {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+}
+
+.quick-actions-scroll::-webkit-scrollbar {
+    display: none;
+}
+
+.quick-action-card {
+    flex-shrink: 0;
+    min-width: 200px;
+    display: flex;
+    flex-direction: column;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(16, 185, 129, 0.1);
+    border-radius: var(--radius-md);
+    padding: 1.5rem;
+    text-decoration: none;
+    color: var(--text-primary);
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.quick-action-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--action-color, var(--accent));
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.quick-action-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+}
+
+.quick-action-card:hover::before {
+    opacity: 1;
+}
+
+.quick-action-icon {
+    font-size: 2rem;
+    margin-bottom: 0.75rem;
+    display: block;
+}
+
+.quick-action-title {
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-bottom: 0.35rem;
+    display: block;
+    color: #111827;
+}
+
+.quick-action-count {
+    font-size: 0.8rem;
+    color: #6b7280;
+    display: block;
+}
+
+.quick-action-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--danger);
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Profile Cards */
+.profile-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 1rem;
+}
+
+.profile-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 1.25rem;
+    transition: all 0.3s;
+}
+
+.profile-card:hover {
+    border-color: rgba(16, 185, 129, 0.2);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+    transform: translateY(-2px);
+}
+
+.profile-card-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.profile-card-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+}
+
+.profile-card-name {
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.profile-card-code {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    font-family: monospace;
+}
+
+.profile-card-details {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+    padding: 0.75rem 0;
+    border-top: 1px solid rgba(0, 0, 0, 0.06);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    margin-bottom: 1rem;
+}
+
+.profile-detail {
+    text-align: center;
+}
+
+.profile-detail-label {
+    font-size: 0.7rem;
+    color: #9ca3af;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.profile-detail-value {
+    font-size: 0.88rem;
+    font-weight: 600;
+    margin-top: 0.15rem;
+}
+
+.profile-card-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.profile-card-actions .btn {
+    flex: 1;
+}
+
+/* Match Deck */
+.match-deck {
+    position: relative;
+    max-width: 500px;
+    margin: 0 auto;
+    min-height: 400px;
+}
+
+.match-deck-card {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+}
+
+.match-deck-card:nth-child(2) {
+    transform: scale(0.95) translateY(12px);
+    opacity: 0.6;
+    z-index: 1;
+}
+
+.match-deck-card:nth-child(3) {
+    transform: scale(0.9) translateY(24px);
+    opacity: 0.3;
+    z-index: 0;
+}
+
+.match-deck-card:first-child {
+    z-index: 10;
+}
+
+.match-face {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    min-height: 380px;
+}
+
+.match-face-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+}
+
+.match-score-large {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), #a78bfa);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 25px var(--accent-glow);
+}
+
+.match-score-large .score-num {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1;
+}
+
+.match-score-large .score-lbl {
+    font-size: 0.55rem;
+    color: rgba(255, 255, 255, 0.8);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.match-pair-info {
+    flex: 1;
+    margin-left: 1rem;
+}
+
+.match-pair-names {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.2rem;
+}
+
+.match-pair-codes {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.match-breakdown-mini {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.breakdown-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.breakdown-name {
+    width: 100px;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    text-transform: capitalize;
+}
+
+.breakdown-track {
+    flex: 1;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.breakdown-bar {
+    height: 100%;
+    border-radius: 3px;
+    background: linear-gradient(90deg, var(--accent), #a78bfa);
+    transition: width 0.8s ease-out;
+}
+
+.breakdown-pct {
+    width: 40px;
+    text-align: right;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.match-swipe-hint {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    margin-top: 1rem;
+}
+
+.match-notes-area {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-color);
+}
+
+.match-actions-row {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+
+.match-actions-row .btn {
+    flex: 1;
+    padding: 0.75rem;
+    font-size: 0.95rem;
+}
+
+/* Generate button */
+.btn-generate {
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-generate::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+    transform: translateX(-100%);
+    transition: transform 0.6s;
+}
+
+.btn-generate:hover::after {
+    transform: translateX(100%);
+}
+
+/* Status toast */
+.status-toast {
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 0.75rem 1.5rem;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    z-index: 1000;
+    animation: toastIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+}
+
+.status-toast.success {
+    background: var(--success);
+    color: #fff;
+}
+
+.status-toast.error {
+    background: var(--danger);
+    color: #fff;
+}
+
+@keyframes toastIn {
+    from {
+        opacity: 0;
+        transform: translateX(-50%) translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+}
+
+@keyframes cardFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes cardSlideIn {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
